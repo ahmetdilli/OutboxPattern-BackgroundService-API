@@ -45,21 +45,24 @@ namespace OutboxPattern.Infrastructure.BackgroundServices
 
                             var order = await context.Orders.FirstOrDefaultAsync(x => x.Id == item.OrderId, stoppingToken);
 
-                            var resultSendMail = await _fluentEmail
-                                                  .To(order.CustomerEmail)
-                                                  .Subject("Sipariş Durumu")
-                                                  .Body($"<h1>Sipraiş başarıyla oluşturuldu!</h1> Sipariş adı: {order.ProductName}")
-                                                  .SendAsync(stoppingToken);
+                            if (order != null)
+                            {
+                                var resultSendMail = await _fluentEmail
+                                                      .To(order.CustomerEmail)
+                                                      .Subject("Sipariş Durumu")
+                                                      .Body($"<h1>Sipraiş başarıyla oluşturuldu!</h1> Sipariş adı: {order.ProductName}")
+                                                      .SendAsync(stoppingToken);
 
-                            if (resultSendMail.Successful)
-                            {
-                                item.IsCompleted = true;
-                                item.UpdateDate = DateTimeOffset.UtcNow;
-                                item.SuccessMessage = "Mail başarıyla gönderildi!";
-                            }
-                            else
-                            {
-                                item.TryCount++;
+                                if (resultSendMail.Successful)
+                                {
+                                    item.IsCompleted = true;
+                                    item.UpdateDate = DateTimeOffset.UtcNow;
+                                    item.SuccessMessage = "Mail başarıyla gönderildi!";
+                                }
+                                else
+                                {
+                                    item.TryCount++;
+                                }
                             }
                         }
                         catch (Exception ex)

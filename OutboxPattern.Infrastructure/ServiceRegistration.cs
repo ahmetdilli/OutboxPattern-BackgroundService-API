@@ -15,7 +15,7 @@ namespace OutboxPattern.Infrastructure
                 opt.UseSqlServer(configuration.GetConnectionString("SqlServer"));
             });
 
-            services.AddFluentEmail("ahmetdilliblgsyr@gmail.com").AddSmtpSender("localhost", 25);
+            services.AddFluentEmail("ahmetdilliblgsyr@gmail.com").AddSmtpSender("localhost", 25); // default 25 portta çalışır
 
             services.AddHostedService<OrderOutboxBackgroundService>();
 

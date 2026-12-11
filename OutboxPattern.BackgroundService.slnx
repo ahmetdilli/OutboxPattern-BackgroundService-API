@@ -1,7 +1,4 @@
 <Solution>
-  <Folder Name="/Solution Items/">
-    <File Path="README.md" />
-  </Folder>
   <Project Path="OutboxPattern.BackgroundService.API/OutboxPattern.BackgroundService.API.csproj" />
   <Project Path="OutboxPattern.BackgroundService.Application/OutboxPattern.Application.csproj" />
   <Project Path="OutboxPattern.BackgroundService.Domain/OutboxPattern.BackgroundService.Domain.csproj" />
